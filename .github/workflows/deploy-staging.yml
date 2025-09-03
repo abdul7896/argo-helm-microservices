@@ -1,0 +1,75 @@
+name: Deploy to Staging
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up kubectl
+      uses: azure/setup-kubectl@v3
+      with:
+        version: 'v1.28.0'
+
+    - name: Set up Helm
+      uses: azure/setup-helm@v3
+      with:
+        version: 'v3.12.1'
+
+    - name: Configure Kubernetes context
+      run: |
+        # In a real scenario, you would configure kubectl to connect to your staging cluster
+        # For example, using a kubeconfig file or cloud provider specific steps
+        echo "Configuring Kubernetes context for staging"
+
+    - name: Deploy User Service to Staging
+      run: |
+        helm upgrade --install user-service-staging ./helm-charts/user-service \
+          --namespace staging \
+          --create-namespace \
+          --set replicaCount=2 \
+          --set service.type=ClusterIP
+
+    - name: Deploy Product Service to Staging
+      run: |
+        helm upgrade --install product-service-staging ./helm-charts/product-service \
+          --namespace staging \
+          --create-namespace \
+          --set replicaCount=2 \
+          --set service.type=ClusterIP
+
+    - name: Deploy Cart Service to Staging
+      run: |
+        helm upgrade --install cart-service-staging ./helm-charts/cart-service \
+          --namespace staging \
+          --create-namespace \
+          --set replicaCount=2 \
+          --set service.type=ClusterIP
+
+    - name: Deploy Order Service to Staging
+      run: |
+        helm upgrade --install order-service-staging ./helm-charts/order-service \
+          --namespace staging \
+          --create-namespace \
+          --set replicaCount=2 \
+          --set service.type=ClusterIP
+
+    - name: Deploy Payment Service to Staging
+      run: |
+        helm upgrade --install payment-service-staging ./helm-charts/payment-service \
+          --namespace staging \
+          --create-namespace \
+          --set replicaCount=2 \
+          --set service.type=ClusterIP
+
+    - name: Deploy Inventory Service to Staging
+      run: |
+        helm upgrade --install inventory-service-staging ./helm-charts/inventory-service \
+          --namespace staging \
+          --create-namespace \
+          --set replicaCount=2 \
+          --set service.type=ClusterIP
